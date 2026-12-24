@@ -86,8 +86,7 @@ public abstract class PostProcessShader {
         .putFloat()
         .get();
 
-    // todo what should usage be? not just here but everywhere else also
-    private static final DynamicGpuDataStorage<UniformData> UNIFORM_STORAGE = new DynamicGpuDataStorageMapped<>("Meteor - Post UBO", UNIFORM_SIZE, GpuBuffer.USAGE_UNIFORM, 16);
+    private static final DynamicGpuDataStorageMapped<UniformData> UNIFORM_STORAGE = new DynamicGpuDataStorageMapped<>("Lithium - Post UBO", UNIFORM_SIZE, GpuBuffer.USAGE_UNIFORM, 16);
 
     public static void flipFrame() {
         UNIFORM_STORAGE.endFrame();

@@ -221,7 +221,7 @@ public class Blur extends Module {
             .attachments(mc.gameRenderer.mainRenderTarget())
             .pipeline(MeteorRenderPipelines.BLUR_PASSTHROUGH)
             .fullscreen()
-            .sampler("u_Texture", fbos[0], RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))
+            .sampler("u_Texture", fbos[0], RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR)) // todo ???
             .end();
     }
 
@@ -269,7 +269,7 @@ public class Blur extends Module {
         .putFloat()
         .get();
 
-    private static final FixedUniformStorage<BlurUniformData> UNIFORM_STORAGE = new FixedUniformStorage<>("Meteor - Blur UBO", UNIFORM_SIZE, 6);
+    private static final FixedUniformStorage<BlurUniformData> UNIFORM_STORAGE = new FixedUniformStorage<>("Lithium - Blur UBO", UNIFORM_SIZE, 6);
 
     private record BlurUniformData(float halfTexelSizeX, float halfTexelSizeY,
                                    float offset) implements DynamicGpuDataStorage.DynamicGpuData {

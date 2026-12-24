@@ -37,7 +37,7 @@ public abstract class Command {
         this.aliases = List.of(aliases);
     }
 
-    // Helper methods to infer the command source generic type argument
+    // Helper methods to painlessly infer the CommandSource generic type argument
     protected static <T> RequiredArgumentBuilder<SuggestionContext, T> argument(final String name, final ArgumentType<T> type) {
         return RequiredArgumentBuilder.argument(name, type);
     }

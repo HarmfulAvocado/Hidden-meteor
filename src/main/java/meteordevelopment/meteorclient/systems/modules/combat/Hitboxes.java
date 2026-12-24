@@ -38,6 +38,13 @@ public class Hitboxes extends Module {
         .build()
     );
 
+    public final Setting<Boolean> spoofVisualSize = sgGeneral.add(new BoolSetting.Builder()
+        .name("spoof-visual-size")
+        .description("Renders hitboxes at normal size when F3+B is active, hiding the expansion.")
+        .defaultValue(false)
+        .build()
+    );
+
     private final Setting<Boolean> ignoreFriends = sgGeneral.add(new BoolSetting.Builder()
         .name("ignore-friends")
         .description("Doesn't expand the hitboxes of friends.")

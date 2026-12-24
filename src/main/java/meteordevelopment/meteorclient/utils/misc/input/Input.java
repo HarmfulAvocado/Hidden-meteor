@@ -9,7 +9,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.cursor.CursorType;
 import com.mojang.blaze3d.platform.cursor.CursorTypes;
 import meteordevelopment.meteorclient.gui.GuiKeyEvents;
-import meteordevelopment.meteorclient.mixin.KeyMappingAccessor;
+import lithium.mixin.KeyMappingAccessor;
 import net.minecraft.client.KeyMapping;
 
 public class Input {

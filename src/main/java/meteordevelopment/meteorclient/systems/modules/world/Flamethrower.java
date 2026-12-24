@@ -146,7 +146,7 @@ public class Flamethrower extends Module {
         }
         return false;
     }
-    
+
     private void breakBlock(BlockPos blockPos) {
         if (rotate.get()) {
             Rotations.rotate(Rotations.getYaw(blockPos), Rotations.getPitch(blockPos), -100, () -> BlockUtils.breakBlock(blockPos, true));
@@ -154,7 +154,7 @@ public class Flamethrower extends Module {
             BlockUtils.breakBlock(blockPos, true);
         }
     }
-    
+
     private void placeFire(BlockPos feetPos, BlockPos groundPos) {
         Vec3 point = Vec3.atBottomCenterOf(feetPos);
         if (rotate.get()) {
@@ -163,7 +163,7 @@ public class Flamethrower extends Module {
             interact(point, groundPos);
         }
     }
-    
+
     private void interact(Vec3 point, BlockPos blockPos) {
         FindItemResult tool = getFireItem();
         if (!tool.found()) return;
@@ -174,7 +174,7 @@ public class Flamethrower extends Module {
 
         InvUtils.swapBack();
     }
-    
+
     private FindItemResult getFireItem() {
         return InvUtils.findInHotbar(stack -> {
             if (stack.is(Items.FLINT_AND_STEEL)) {

@@ -10,10 +10,10 @@ import meteordevelopment.meteorclient.events.entity.player.SendMovementPacketsEv
 import meteordevelopment.meteorclient.events.game.GameLeftEvent;
 import meteordevelopment.meteorclient.events.packets.PacketEvent;
 import meteordevelopment.meteorclient.events.world.TickEvent;
-import meteordevelopment.meteorclient.mixin.ServerboundMovePlayerPacketAccessor;
-import meteordevelopment.meteorclient.mixininterface.IMultiPlayerGameMode;
-import meteordevelopment.meteorclient.mixininterface.IServerboundMovePlayerPacket;
-import meteordevelopment.meteorclient.mixininterface.IVec3;
+import lithium.mixin.ServerboundMovePlayerPacketAccessor;
+import lithium.mixininterface.IMultiPlayerGameMode;
+import lithium.mixininterface.IServerboundMovePlayerPacket;
+import lithium.mixininterface.IVec3;
 import meteordevelopment.meteorclient.pathing.PathManagers;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.EnumSetting;

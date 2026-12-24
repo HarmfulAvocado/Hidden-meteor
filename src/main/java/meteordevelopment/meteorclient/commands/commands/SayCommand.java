@@ -8,7 +8,7 @@ package meteordevelopment.meteorclient.commands.commands;
 import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.commands.Command;
-import meteordevelopment.meteorclient.mixin.ClientPacketListenerAccessor;
+import lithium.mixin.ClientPacketListenerAccessor;
 import meteordevelopment.meteorclient.utils.misc.MeteorStarscript;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.commands.suggestions.SuggestionContext;

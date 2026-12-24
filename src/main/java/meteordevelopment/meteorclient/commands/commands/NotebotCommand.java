@@ -6,6 +6,7 @@
 package meteordevelopment.meteorclient.commands.commands;
 
 import com.mojang.blaze3d.Blaze3D;
+import com.mojang.blaze3d.Blaze3D;
 import net.minecraft.commands.arguments.StringArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;

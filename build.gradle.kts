@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.errorprone)
 }
 
+val modVersion = "0.27.1"
 val archivesBaseName = providers.gradleProperty("archives_base_name").get()
 val mavenGroup = providers.gradleProperty("maven_group").get()
 val runErrorProne = providers.gradleProperty("errorprone").isPresent
@@ -14,8 +15,8 @@ base {
     archivesName = archivesBaseName
     group = mavenGroup
 
-    val suffix = providers.gradleProperty("build_number").getOrElse("local")
-    version = "${libs.versions.minecraft.get()}-$suffix"
+    val mcMajor = libs.versions.minecraft.get().split(".").take(2).joinToString(".")
+    version = "$modVersion+mc$mcMajor"
 }
 
 repositories {
@@ -140,7 +141,7 @@ listOf("api", "implementation", "include").forEach { configName ->
 }
 
 loom {
-    accessWidenerPath = file("src/main/resources/meteor-client.classtweaker")
+    accessWidenerPath = file("src/main/resources/lithium.classtweaker")
 }
 
 fun toMinecraftCompat(version: String): String {
@@ -207,7 +208,7 @@ tasks {
         from(launcher.output)
 
         manifest {
-            attributes["Main-Class"] = "meteordevelopment.meteorclient.Main"
+            attributes["Main-Class"] = "lithium.Main"
         }
     }
 
@@ -251,7 +252,7 @@ publishing {
     publications {
         create<MavenPublication>("mavenJava") {
             from(components["java"])
-            artifactId = "meteor-client"
+            artifactId = "lithium-fabric"
 
             version = "${libs.versions.minecraft.get()}-SNAPSHOT"
         }

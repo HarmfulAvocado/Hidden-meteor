@@ -8,7 +8,7 @@ package meteordevelopment.meteorclient.commands.commands;
 import net.minecraft.commands.arguments.IntegerArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import meteordevelopment.meteorclient.commands.Command;
-import meteordevelopment.meteorclient.mixininterface.IOptionInstance;
+import lithium.mixininterface.IOptionInstance;
 import net.minecraft.commands.suggestions.SuggestionContext;
 
 public class FovCommand extends Command {

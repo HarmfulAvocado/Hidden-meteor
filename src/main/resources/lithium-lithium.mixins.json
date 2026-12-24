@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "package": "lithium.mixin.lithium",
+  "compatibilityLevel": "JAVA_25",
+  "plugin": "lithium.MixinPlugin",
+  "client": [
+    "ChunkAwareBlockCollisionSweeperMixin",
+    "LithiumEntityCollisionsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

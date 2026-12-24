@@ -1,64 +1,43 @@
 {
   "schemaVersion": 1,
-  "name": "Meteor Client",
-  "id": "meteor-client",
+  "name": "Lithium",
+  "id": "lithium",
   "version": "${version}",
-  "description": "Based utility mod.",
+  "description": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game.",
   "authors": [
-    "MineGame159",
-    "squidoodly",
-    "seasnail"
+    "JellySquid",
+    "2No2Name"
   ],
   "contact": {
-    "homepage": "https://meteorclient.com",
-    "issues": "https://github.com/MeteorDevelopment/meteor-client/issues",
-    "sources": "https://github.com/MeteorDevelopment/meteor-client",
-    "discord": "https://meteorclient.com/discord"
+    "homepage": "https://jellysquid.me/projects/",
+    "sources": "https://github.com/CaffeineMC/lithium-fabric",
+    "issues": "https://github.com/CaffeineMC/lithium-fabric/issues"
   },
-  "license": "GPL-3.0",
+  "license": "LGPL-3.0-only",
   "icon": "assets/meteor-client/icon.png",
-  "environment": "client",
+  "environment": "",
   "entrypoints": {
     "client": [
-      "meteordevelopment.meteorclient.MeteorClient"
-    ],
-    "modmenu": [
-      "meteordevelopment.meteorclient.modintegration.ModMenuIntegration"
+      "lithium.LithiumMod"
     ]
   },
   "mixins": [
-    "meteor-client.mixins.json",
-    "meteor-client-baritone.mixins.json",
-    "meteor-client-indigo.mixins.json",
-    "meteor-client-sodium.mixins.json",
-    "meteor-client-lithium.mixins.json",
-    "meteor-client-metallum.mixins.json"
+    "lithium.mixins.json",
+    "lithium-baritone.mixins.json",
+    "lithium-indigo.mixins.json",
+    "lithium-sodium.mixins.json",
+    "lithium-lithium.mixins.json",
+    "lithium-metallum.mixins.json"
   ],
-  "accessWidener": "meteor-client.classtweaker",
+  "accessWidener": "lithium.classtweaker",
   "custom": {
-    "meteor-client:build_number": "${build_number}",
-    "meteor-client:color": "145,61,226",
-    "meteor-client:commit": "${commit}",
-    "modmenu": {
-      "links": {
-        "modmenu.discord": "https://meteorclient.com/discord"
-      }
-    },
-    "badoptimizations:cache_hooks": {
-      "lightmap": "meteordevelopment.meteorclient.modintegration.BadOptimizationsHook"
-    }
+    "lithium:build_number": "${build_number}",
+    "lithium:color": "145,61,226",
+    "lithium:commit": "${commit}"
   },
   "depends": {
     "java": ">=${jdk_version}",
     "minecraft": "${minecraft_version}",
     "fabricloader": ">=${loader_version}"
-  },
-  "breaks": {
-    "optifabric": "*",
-    "feather": "*",
-    "origins": "*",
-    "sodium": "<0.9.1",
-    "morechathistory": "*",
-    "lithium": "<0.22.1"
   }
 }

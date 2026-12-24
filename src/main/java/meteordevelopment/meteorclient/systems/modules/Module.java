@@ -44,6 +44,7 @@ public abstract class Module implements ISerializable<Module>, Comparable<Module
     public boolean serialize = true;
     public boolean runInMainMenu = false;
     public boolean autoSubscribe = true;
+    public boolean defaultActive = false;
 
     public final Keybind keybind = Keybind.none();
     public boolean toggleOnBindRelease = false;
@@ -95,7 +96,7 @@ public abstract class Module implements ISerializable<Module>, Comparable<Module
             settings.onActivated();
 
             if (runInMainMenu || Utils.canUpdate()) {
-                if (autoSubscribe && (!Modules.get().isDeactivating() || runInMainMenu)) {
+                if (autoSubscribe) {
                     MeteorClient.EVENT_BUS.subscribe(this);
                 }
                 onActivate();
@@ -182,7 +183,7 @@ public abstract class Module implements ISerializable<Module>, Comparable<Module
         Tag settingsTag = tag.get("settings");
         if (settingsTag instanceof CompoundTag compoundTag) settings.fromTag(compoundTag);
 
-        boolean active = tag.getBooleanOr("active", false);
+        boolean active = tag.getBooleanOr("active", defaultActive);
         if (active != isActive()) toggle();
 
         return this;

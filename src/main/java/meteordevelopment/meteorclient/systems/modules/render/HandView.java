@@ -15,6 +15,7 @@ import meteordevelopment.meteorclient.systems.modules.Module;
 import meteordevelopment.meteorclient.utils.player.Rotations;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.world.InteractionHand;
+import org.joml.Matrix4f;
 import org.joml.Vector3d;
 
 public class HandView extends Module {
@@ -177,6 +178,8 @@ public class HandView extends Module {
         .decimalPlaces(0)
         .build()
     );
+
+    private final Matrix4f matrix4f = new Matrix4f();
 
     public HandView() {
         super(Categories.Render, "hand-view", "Alters the way items are rendered in your hands.");

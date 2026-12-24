@@ -9,8 +9,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import meteordevelopment.meteorclient.events.render.ApplyTransformationEvent;
 import meteordevelopment.meteorclient.events.render.RenderItemEntityEvent;
-import meteordevelopment.meteorclient.mixin.ItemStackRenderStateAccessor;
-import meteordevelopment.meteorclient.mixin.LayerRenderStateAccessor;
+import lithium.mixin.ItemStackRenderStateAccessor;
+import lithium.mixin.LayerRenderStateAccessor;
 import meteordevelopment.meteorclient.settings.BoolSetting;
 import meteordevelopment.meteorclient.settings.Setting;
 import meteordevelopment.meteorclient.settings.SettingGroup;
@@ -23,6 +23,7 @@ import net.minecraft.client.resources.model.cuboid.ItemTransform;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
+import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 
@@ -42,6 +43,8 @@ public class ItemPhysics extends Module {
 
     private final RandomSource random = RandomSource.createThreadLocalInstance();
     private boolean skipTransformation;
+
+    private final Matrix4f matrix4f = new Matrix4f();
 
     public ItemPhysics() {
         super(Categories.Render, "item-physics", "Applies physics to items on the ground.");
