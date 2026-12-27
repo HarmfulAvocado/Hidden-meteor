@@ -45,6 +45,9 @@ import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -226,5 +229,14 @@ public class MeteorClient implements ClientModInitializer {
 
     public static Identifier identifier(String path) {
         return Identifier.fromNamespaceAndPath(MeteorClient.MOD_ID, path);
+    }
+
+    public static InputStream getResourceStream(Identifier id) throws IOException {
+        var resource = mc.getResourceManager().getResource(id);
+        if (resource.isPresent()) return resource.get().open();
+
+        InputStream in = MeteorClient.class.getClassLoader().getResourceAsStream("assets/" + id.getNamespace() + "/" + id.getPath());
+        if (in == null) throw new FileNotFoundException(id.toString());
+        return in;
     }
 }

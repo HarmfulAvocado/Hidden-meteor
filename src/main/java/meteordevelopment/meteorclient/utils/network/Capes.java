@@ -11,7 +11,8 @@ import meteordevelopment.meteorclient.events.world.TickEvent;
 import meteordevelopment.meteorclient.systems.modules.Anti_detection.NoCapes;
 import meteordevelopment.meteorclient.utils.PostInit;
 import meteordevelopment.orbit.EventHandler;
-import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Player;
 
@@ -197,7 +198,7 @@ public class Capes {
         }
 
         public void register() {
-            mc.getTextureManager().register(identifier, new DynamicTexture(null, img));
+            mc.getTextureManager().registerProvider(identifier, new ExternalTextureProvider(TextureResources.from2dImage(identifier::toString, img)));
             img = null;
 
             downloading = false;

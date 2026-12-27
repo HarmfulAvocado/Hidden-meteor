@@ -22,14 +22,14 @@ public class KeybindContentsMixin {
 
     @Shadow @Final private String name;
 
-    @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
     private <T> void meteor$blockKeybindStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
         if (ResistTranslationDetection.shouldBlock(name)) {
             cir.setReturnValue(consumer.accept(style, name));
         }
     }
 
-    @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
     private <T> void meteor$blockKeybindPlain(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
         if (ResistTranslationDetection.shouldBlock(name)) {
             cir.setReturnValue(consumer.accept(name));

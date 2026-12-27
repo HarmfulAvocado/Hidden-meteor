@@ -48,7 +48,7 @@ public class Friend implements ISerializable<Friend>, Comparable<Friend> {
     }
 
     public PlayerHeadTexture getHead() {
-        return headTexture != null ? headTexture : PlayerHeadUtils.STEVE_HEAD;
+        return headTexture != null ? headTexture : PlayerHeadUtils.getSteveHead();
     }
 
     public void updateInfo() {

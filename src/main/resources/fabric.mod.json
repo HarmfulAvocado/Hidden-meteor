@@ -15,7 +15,7 @@
   },
   "license": "LGPL-3.0-only",
   "icon": "assets/lithium/icon.png",
-  "environment": "",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "lithium.LithiumMod"

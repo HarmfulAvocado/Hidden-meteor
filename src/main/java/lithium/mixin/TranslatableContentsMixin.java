@@ -22,14 +22,14 @@ public class TranslatableContentsMixin {
 
     @Shadow @Final private String key;
 
-    @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$StyledContentConsumer;Lnet/minecraft/network/chat/Style;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
     private <T> void meteor$blockTranslateStyled(FormattedText.StyledContentConsumer<T> consumer, Style style, CallbackInfoReturnable<Optional<T>> cir) {
         if (ResistTranslationDetection.shouldBlock(key)) {
             cir.setReturnValue(consumer.accept(style, key));
         }
     }
 
-    @Inject(method = "visit(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
+    @Inject(method = "visitUnbounded(Lnet/minecraft/network/chat/FormattedText$ContentConsumer;)Ljava/util/Optional;", at = @At("HEAD"), cancellable = true)
     private <T> void meteor$blockTranslatePlain(FormattedText.ContentConsumer<T> consumer, CallbackInfoReturnable<Optional<T>> cir) {
         if (ResistTranslationDetection.shouldBlock(key)) {
             cir.setReturnValue(consumer.accept(key));

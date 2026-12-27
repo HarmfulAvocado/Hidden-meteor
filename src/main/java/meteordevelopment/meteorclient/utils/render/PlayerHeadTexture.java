@@ -18,8 +18,6 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.IntBuffer;
 
-import static meteordevelopment.meteorclient.MeteorClient.mc;
-
 public class PlayerHeadTexture extends Texture {
     private boolean needsRotate;
 
@@ -33,7 +31,7 @@ public class PlayerHeadTexture extends Texture {
     public PlayerHeadTexture() {
         super(8, 8, GpuFormat.RGBA8_UNORM, FilterMode.NEAREST, FilterMode.NEAREST);
 
-        try (InputStream inputStream = mc.getResourceManager().getResource(MeteorClient.identifier("textures/steve.png")).get().open()) {
+        try (InputStream inputStream = MeteorClient.getResourceStream(MeteorClient.identifier("textures/steve.png"))) {
             ByteBuffer data = TextureUtil.readResource(inputStream);
             data.rewind();
 
@@ -48,7 +46,7 @@ public class PlayerHeadTexture extends Texture {
             }
             MemoryUtil.memFree(data);
         } catch (IOException e) {
-            e.printStackTrace();
+            MeteorClient.LOG.error("Default player head texture is missing.", e);
         }
     }
 

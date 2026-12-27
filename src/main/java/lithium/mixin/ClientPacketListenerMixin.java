@@ -5,6 +5,7 @@
 
 package lithium.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
@@ -22,11 +23,9 @@ import meteordevelopment.meteorclient.events.packets.ContainerSlotUpdateEvent;
 import meteordevelopment.meteorclient.events.packets.InventoryEvent;
 import meteordevelopment.meteorclient.events.packets.PlaySoundPacketEvent;
 import meteordevelopment.meteorclient.events.world.ChunkDataEvent;
-import lithium.mixininterface.IClientboundExplodePacket;
 import meteordevelopment.meteorclient.pathing.BaritoneUtils;
 import meteordevelopment.meteorclient.systems.config.Config;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.systems.modules.Anti_detection.Panic;
 import meteordevelopment.meteorclient.systems.modules.movement.Velocity;
 import meteordevelopment.meteorclient.systems.modules.player.NoRotate;
 import meteordevelopment.meteorclient.systems.modules.render.NoRender;
@@ -80,6 +79,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
         MeteorClient.EVENT_BUS.post(GameJoinedEvent.get());
     }
 
+    // the server sends a GameJoin packet after the reconfiguration phase
     @Inject(method = "handleConfigurationStart", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/PacketProcessor;)V", shift = At.Shift.AFTER))
     private void onHandleConfigurationStart(ClientboundStartConfigurationPacket packet, CallbackInfo ci) {
         MeteorClient.EVENT_BUS.post(GameLeftEvent.get());
@@ -113,24 +113,33 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
         }
     }
 
-    @Inject(method = "handleExplosion", at = @At(value = "INVOKE", target = "Lnet/minecraft/network/protocol/PacketUtils;ensureRunningOnSameThread(Lnet/minecraft/network/protocol/Packet;Lnet/minecraft/network/PacketListener;Lnet/minecraft/network/PacketProcessor;)V", shift = At.Shift.AFTER))
-    private void onHandleExplosionVelocity(ClientboundExplodePacket packet, CallbackInfo ci) {
+    @ModifyExpressionValue(
+        method = "handleAddEntityMotion",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/network/protocol/game/ClientboundAddEntityMotionPacket;impulse()Lnet/minecraft/world/phys/Vec3;"
+        )
+    )
+    private Vec3 onHandleAddEntityMotionImpulse(Vec3 impulse, ClientboundAddEntityMotionPacket packet) {
         Velocity velocity = Modules.get().get(Velocity.class);
-        if (!velocity.explosions.get()) return;
+        if (minecraft.player == null || packet.id() != minecraft.player.getId() || !velocity.explosions.get()) {
+            return impulse;
+        }
 
-        IClientboundExplodePacket explosionPacket = (IClientboundExplodePacket) (Object) packet;
-        explosionPacket.meteor$setVelocityX((float) (packet.playerKnockback().orElse(Vec3.ZERO).x * velocity.getHorizontal(velocity.explosionsHorizontal)));
-        explosionPacket.meteor$setVelocityY((float) (packet.playerKnockback().orElse(Vec3.ZERO).y * velocity.getVertical(velocity.explosionsVertical)));
-        explosionPacket.meteor$setVelocityZ((float) (packet.playerKnockback().orElse(Vec3.ZERO).z * velocity.getHorizontal(velocity.explosionsHorizontal)));
+        return new Vec3(
+            impulse.x * velocity.getHorizontal(velocity.explosionsHorizontal),
+            impulse.y * velocity.getVertical(velocity.explosionsVertical),
+            impulse.z * velocity.getHorizontal(velocity.explosionsHorizontal)
+        );
     }
 
     @Inject(method = "handleTakeItemEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;getEntity(I)Lnet/minecraft/world/entity/Entity;", ordinal = 0))
     private void onHandleTakeItemEntity(ClientboundTakeItemEntityPacket packet, CallbackInfo ci) {
-        Entity itemEntity = minecraft.level.getEntity(packet.getItemId());
-        Entity entity = minecraft.level.getEntity(packet.getPlayerId());
+        Entity itemEntity = minecraft.level.getEntity(packet.itemId());
+        Entity entity = minecraft.level.getEntity(packet.playerId());
 
         if (itemEntity instanceof ItemEntity item && entity == minecraft.player) {
-            MeteorClient.EVENT_BUS.post(PickItemsEvent.get(item.getItem(), packet.getAmount()));
+            MeteorClient.EVENT_BUS.post(PickItemsEvent.get(item.getItem(), packet.amount()));
         }
     }
 
@@ -151,6 +160,7 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
         float savedYaw = yawRef.get();
         float savedPitch = pitchRef.get();
 
+        //not noticeable by player but forces a server update
         minecraft.player.setYRot(savedYaw + 0.000001f);
         minecraft.player.setXRot(savedPitch + 0.000001f);
         minecraft.player.yHeadRot = savedYaw;
@@ -159,11 +169,6 @@ public abstract class ClientPacketListenerMixin extends ClientCommonPacketListen
 
     @Inject(method = "sendChat", at = @At("HEAD"), cancellable = true)
     private void onSendChatMessage(String message, CallbackInfo ci, @Local(argsOnly = true, name = "content") LocalRef<String> messageRef) {
-        if (Panic.COMMANDS_DISABLED && message.startsWith(Config.get().prefix.get())) {
-            ci.cancel();
-            return;
-        }
-
         if (!message.startsWith(Config.get().prefix.get()) && !(BaritoneUtils.IS_AVAILABLE && message.startsWith(BaritoneUtils.getPrefix()))) {
             SendMessageEvent event = MeteorClient.EVENT_BUS.post(SendMessageEvent.get(message));
 

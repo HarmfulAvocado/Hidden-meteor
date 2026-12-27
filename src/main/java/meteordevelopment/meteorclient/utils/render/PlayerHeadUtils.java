@@ -4,7 +4,6 @@ import com.google.gson.Gson;
 import meteordevelopment.meteorclient.MeteorClient;
 import meteordevelopment.meteorclient.systems.accounts.TexturesJson;
 import meteordevelopment.meteorclient.systems.accounts.UuidToProfileResponse;
-import meteordevelopment.meteorclient.utils.PostInit;
 import meteordevelopment.meteorclient.utils.network.Http;
 
 import java.util.Base64;
@@ -16,9 +15,9 @@ public class PlayerHeadUtils {
     private PlayerHeadUtils() {
     }
 
-    @PostInit
-    public static void init() {
-        STEVE_HEAD = new PlayerHeadTexture();
+    public static PlayerHeadTexture getSteveHead() {
+        if (STEVE_HEAD == null) STEVE_HEAD = new PlayerHeadTexture();
+        return STEVE_HEAD;
     }
 
     public static byte[] fetchHead(UUID id) {

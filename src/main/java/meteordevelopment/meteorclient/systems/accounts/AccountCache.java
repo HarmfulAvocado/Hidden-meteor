@@ -22,7 +22,7 @@ public class AccountCache implements ISerializable<AccountCache> {
     private volatile boolean loadingHead;
 
     public PlayerHeadTexture getHeadTexture() {
-        return headTexture != null ? headTexture : PlayerHeadUtils.STEVE_HEAD;
+        return headTexture != null ? headTexture : PlayerHeadUtils.getSteveHead();
     }
 
     public void loadHead() {
